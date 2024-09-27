@@ -143,3 +143,255 @@ While switches allow devices to interact on the same network, routers allow them
 * A switch is a device with physical ports that can be connected to end devices via ethernet cables to create a network.
 * A router connects networks and facilitates communication between end devices on different networks.
 * Additional network devices include access points, firewalls, WLCs, and home routers.
+
+# Network Media and Cables
+
+## Media
+
+What does media do?
+
+Information cannot be transmitted over a network without a means of transportation. The term media refers to the physical cables or wireless technologies used to pass information from one device to another. Different types of media offer varying speeds and distances of data transfer. Connections between continents were made possible using "submarine cables" that were stretched across thousands of kilometers through the oceans.
+
+## Ethernet Cable
+
+The most common way to connect to a network is via an ethernet cable with an RJ-45 connector. Cables are made of copper and can transmit information in the form of electrical signals. Due to the influence of RFI and EMI, signals deteriorate as distance grows, limiting cable length. 
+
+* RFI (Radio Frequency Interference): Unwanted electromagnetic signals disrupting electronic devices and communication systems.
+* EMI (Electromagnetic Interference): Disturbances affecting electronic equipment, arising from various sources like power lines and electronic devices.
+
+## Ethernet Cable Types
+
+* Cable - Maximum Data Rate - Maximum Distance
+* Category 3 - 10 Mb/s - 100m
+* Category 5 - 100 Mb/s - 100m
+* Category 5e - 1 Gb/s - 100m
+* Category 6 - 1 Gb/s - 100m
+* Category 6a - 10 Gb/s - 100m
+* Category 7 - 10 Gb/s - 100m
+* Category 7a - 10 Gb/s - 100m
+* Category 8 - 40 Gb/s - 30m
+
+## Ethernet UTP & STP
+
+* UTP - Unshielded Twisted-Pair is the most common copper cable in use. It consists of four twisted pairs of colored wires. The act of twisting the wires is done to prevent signal disruption (cross-talk). UTP's affordability has made it the preferred choice for many networks. Its cost-effectiveness, combined with adequate performance, is why UTP is often favored over STP.
+* STP - Shielded Twisted-Pair cables are similar to UTP but have additional protection against EMI and RFI interferences, Each twisted pair is wrapped in foil. EMI and RFI are electromagnetic and radio frequency interferences that can affect signals.
+
+## Ethernet Cable Configurations
+
+* Straight-Through - Wires are placed in a straight formation from side A to side B. This form is used for cables that are meant to connect network devices of different types, such as a switch and an endpoint. Each cable is connected straight to the matching pin on the other side.
+* Rollover - This is a type of cable used to connect a computer to an intermediary device for the purpose of management and configuration. A rollover cable, is also known as a console cable.
+* Crossover - Wires crisscross from side A to side B. This form is used for cables that are meant to connect similar network devices.
+> * Pins 1 and 3 are crossed.
+> * Pins 2 and 6 are crossed.
+> * T568A to T5688
+
+Example:
+* Straight-Through cables are for unlike devices.
+> * Router -> switch
+> * Switch -> computer
+* Rollover - connects computer to a switch or router's console port.
+* Cross-over cables are for like devices.
+> * Switch -> switch
+> * Computer -> computer
+
+Some higher end switches are auto-sensing and can adjust so you do not need crossover cables. Some Cisco (not all) are like this. Dell PowerEdge switches do not have this capability.
+
+## Fiber Media
+
+Ethernet cables have a length limit of 1 00m. A different type of cable is used for greater distances. Fiber-optic cables transmit information using light at high speed over long distances. These cables are not sensitive to RFI or EMI but aren't as flexible as ethernet cables and are more expensive.
+
+## Consider the Real World Scenario
+
+* Which type of cable should be used to ensure reliable and fast connectivity after the expansion?
+* Which type of ethernet cable configuration should be used to provide reliable and secure connectivity between the original clinic rooms and the new rooms?
+* How will the cable length and cable quality affect the network performance and speed, and which ethernet cable configuration should be chosen to optimize network performance?
+
+## Summary
+
+* Media refers to the physical cables or wireless technology that provides the means of transportation for information to be transmitted over a network.
+* Copper ethernet cables are the most common way to connect to a network and transmit information as electrical signals.
+* The two types of copper cables in use are the Unshielded Twisted-Pair (UTP) and the Shielded Twisted-Pair (STP).
+* Ethernet cables can be configured as straight-through cables and are used to connect unlike devices or crossover cables that are used to connect like devices.
+* Unlike ethernet cables, Fiber media can transmit information using light at a high speed over great distances.
+
+# Network Topologies
+
+A network topology describes the structure of a network. It represents all the connections between all components in a network. Several types of topologies can be used to construct networks. A topology represents the resources of a network, but not locations and distances.
+
+* Point-to-Point - A connection between two computers, networks, or other devices. If the connection fails, the communication is disrupted.
+* Star - In a star topology, all end devices are connected to a central intermediate device. This type of topology is easy to set up and maintain. It is also highly scalable.
+* Mesh - In a mesh topology, each end device can have multiple connections to other end devices. This configuration is highly resilient due to its allowance of multiple connections, but it is also expensive and very difficult to maintain.
+* Hybrid - A hybrid topology is a combination of other topologies. Although a hybrid configuration takes advantage of the strong points of other topologies, it also has to deal with the disadvantages of those topologies.
+
+## Consider the Real World Scenario
+
+* Which type of network topology would be best suited to connect the Saltwater Family Medicine Clinic? Why?
+* What considerations should be taken into account when designing a network topology that can support the clinic's video and audio conferencing needs?
+
+# Physical and Logical Addresses
+
+Why do we need a computer address?
+
+When the first networks were created for local computers to communicate with each other and share data, design engineers realized they needed to know how computers would talk to each other and who they could talk to. The idea was for each computer to have a unique name or identification, and the concept of a MAC address was born. A MAC address is the unique identity of a computer within a network, while IP addresses are used to identify machines operating on different networks. Each network card in a device has both a MAC address and an IP address at any given moment.
+
+## Physical Addresses
+
+Media Access Control
+
+A MAC address is a unique hardware identifier attached to each network card. The address is static and should not be changed. It consists of six hexadecimal nodes ranging from 00 to FF. A MAC address includes two parts:
+* The first three nodes represent the manufacturer's identifier.
+* The last three nodes represent a serial identifier.
+> * A MAC address will usually be written like this: 00:0d:83:b1 :c0:8e, or sometimes like this: 000d.83b1 .c08e.
+
+## Internet Protocol
+
+* IPv4 - IPv4 addresses are the most commonly used today. They consist of four octets of numbers between 0-255 that can generate approximately four billion different addresses. Some addresses, such as X.X.X.255, are special, while others, such as 192.168.X.X, are dedicated to specific uses.
+* IPv6 - Due to advances in technology, IPv4's four billion addresses were running out, so IPv6 was developed with six hexadecimal octets that can generate approximately 340x10"36 addresses. IPv6 addresses have not yet been fully integrated in modern use cases.
+
+## Network Classes
+
+Subnet masks define which addresses in an octet can be used in an IP address while remaining on the same network. Devices (computers or networks) must be in the same network and subnet to communicate without routing. The first IP address of each subnet is the network address and cannot be used for hosts or devices. The last IP address of each subnet is the broadcast address and cannot be for hosts or devices.
+
+![Network Classes](https://github.com/Justin-Boyd/NETF/blob/main/Images/Network%20Classes.png)
+
+## Consider the Real World Scenario
+
+* What network class would be most appropriate for the Saltwater Family Medicine Clinic's network infrastructure given the current number of devices and the anticipated growth of the clinic's operations?
+
+## Summary
+
+* Physical and logical addresses allow computers to communicate with each other and share data by assigning a MAC address and IP address. 
+* Subnet masks define which addresses in an octet can be used in an IP address while remaining on the same network because devices must be in the same network and subnet to communicate without routing.
+
+# Network Protocols and Commands
+
+## Communication Protocols
+
+Different devices require protocols to properly communicate with each other. Protocols are predefined sets of rules that describe how something should work or behave. Protocols help maintain order among different technologies. Protocols can be thought of as the 'languages' of data transfer. To communicate properly, two or more devices must first agree to use the same 'language'.
+
+## Network Protocols
+
+* IP - The Internet Protocol is used to establish communication over the network, without delivery verification. 
+* DNS - The Domain Name System protocol is used to translate domain names to IP addresses and vice versa. 
+* DHCP - The Dynamic Host Configuration Protocol is used to allocate IP addresses to new computers that join the network.
+* HTTP - The Hypertext Transfer Protocol is used to transfer text-based data, such as web pages, over the internet. 
+* HTTPS - HTTPS is a secure implementation of HTTP. It encrypts transferred data to prevent it from being easily read in plain text or leaked.
+
+## Consider the Real World Scenario
+
+* How can network protocols be used to ensure secure communication between the original Saltwater Family Medicine Clinic and the expanded Clinic, particularly when sensitive patient information is being transmitted?
+
+## PING
+
+* ping - Most common command in administrative networking activity. It is used to check connectivity between computers over the network. It also provides information such as connection speed and reliability.
+> * ping x.x.x.x
+
+![Ping](https://github.com/Justin-Boyd/NETF/blob/main/Images/Ping.png)
+
+## IPCONFIG
+
+* ipconfig - displays a computer's IP configuration. It can also request a new IP address if DHCP is configured. 
+* ipconfig /all - displays extended information. 
+* ipconfig /release - drops an IP address. 
+* ipconfig /renew - requests a new IP address.
+> * ipconfig
+
+![Ipconfig](https://github.com/Justin-Boyd/NETF/blob/main/Images/Ipconfig.png)
+
+## NSLOOKUP
+
+* Computers use IP addresses to communicate with each other, while humans use names that are easier to remember than numbers. 
+* nslookup - sends a query to retrieve the name of a computer by its IP address. It can also do the opposite: It can query an IP address by the domain name.
+> * nslookup x.x.x.x
+
+![Nslookup](https://github.com/Justin-Boyd/NETF/blob/main/Images/Nslookup.png)
+
+## TRACERT
+
+* Information in the network passes through multiple stations on the way to its destination. 
+* tracert - displays all the stations along the route taken by the information to its destination. It can work with a domain name or an IP address.
+> * tracert x.x.x.x
+
+![Tracert](https://github.com/Justin-Boyd/NETF/blob/main/Images/Tracert.png)
+
+## NETSTAT
+
+* Allows users to track active connections, monitor open ports, and gather network statistics. 
+* netstat -a: displays all connections and listening ports.
+* netstat -b: displays the executable involved in creating each connection or listening port.
+* netstat -s: provides statistics for various network protocols.
+> * netstat
+
+![Netstat](https://github.com/Justin-Boyd/NETF/blob/main/Images/Netstat.png)
+
+## Consider the Real World Scenario
+
+* Which command will you use to test the connectivity between the original Saltwater Family Medicine Clinic and the new rooms in the clinic?
+* Which command will you use to diagnose and troubleshoot connectivity issues, such as IP address conflicts or DNS configuration problems, in the clinic's network?
+
+## Summary
+
+* In order to communicate with one another, different devices are required to agree to use the same protocol, or "language." 
+* To communicate over a network, devices use protocols such as IP, DNS, DHCP, HTTP, and HTTPS.
+* Network commands such as ping, ipconfig, nslookup, tracert, and netstat are important for configuring, maintaining, and troubleshooting a network. Commands are executed via the command line interface (CLI).
+
+# Wireless Technology
+
+## Wireless Networks
+
+It is possible for computers to communicate with wireless networks. Wireless media options feature better flexibility than wired media due to the absence of cables connected to end devices. Information is transmitted using radio frequencies; however, this poses some security challenges.
+
+## Wireless Network: Challenges
+
+* Coverage Area - The ideal environment for this technology is open space. Some building materials can limit the range that wireless systems cover. 
+* Transmission Interference - Many common devices, such as microwave ovens and various wireless communication devices, also transmit radio frequencies. These signals may interfere with signals transmitted in the wireless network, thereby affecting their quality.
+* Security - The absence of physical media exposes networks to the public and allows others to discover it and gain access to it without authorization to do so.
+* Shared Medium - Refers to technology that operates in half-duplex, meaning that only one device can send and receive information at a time. When more and more users connect to a network, the available bandwidth for each user decreases accordingly.
+
+## Consider the Real World Scenario
+
+* What security measures can be implemented to ensure that the wireless network is secure and protected from unauthorized access, especially since the clinic handles sensitive medical information?
+* How can the wireless network be expanded to provide coverage for the expanded clinic and what type of equipment and technology will be required to ensure seamless connectivity with the new rooms?
+
+## Wireless LAN Components
+
+* AP - Access point is the component that allows end devices to connect to a network wirelessly using radio waves. The access point itself is connected to the network via cable.
+* Wireless NIC Adapter - For a device to connect to a wireless network it must have a wireless NIC adapter to send and receive the information. Wireless NIC adapters can be implemented by an external device or integrated into the computer.
+
+## Wireless Technologies
+
+* Wi-Fi - Wi-Fi or wireless fidelity is a technology based on IEEE 802.11 standards that allows wireless connection to a network using radio waves. Wi-Fi is used for LAN networks in shared spaces.
+* Wi-MAX - Wi-MAX provides wireless connectivity over a broad geographical area. It is used for LAN and MAN implementations.
+* Bluetooth - Bluetooth is an implementation of WPAN (Wireless Personal Area Network). It is mainly used to pair devices and allows communication up to 100 meters.
+
+## Consider the Real World Scenario
+
+* Which wireless LAN components should be considered when designing a solution for the expanded Saltwater Family Medical Clinic?
+
+## Wireless Standards
+
+Over the years, network standards were developed and modified to improve speed and bandwidth.
+
+* Generation | Released | Standard | Maximum Speed | Frequency | Backward Compatibility
+* Wi-Fi 1 | 1999 | 802.11b  | 11 Mb/s  | 2.4 Ghz     | No
+* Wi-Fi 2 | 1999 | 802.11a  | 54 Mb/s  | 5 Ghz       | No
+* Wi-Fi 3 | 2003 | 802.11g  | 54 Mb/s  | 2.4 Ghz     | 802.11b
+* Wi-Fi 4 | 2009 | 802.11n  | 600 Mb/s | 2.4/5 Ghz   | 802.11a/b/g
+* Wi-Fi 5 | 2013 | 802.11ac | 6.9 Gb/s | 5 Ghz       | 802.11a/b/g/n
+* Wi-Fi 6 | 2019 | 802.11ax | 9.6 Gb/s | 2.4/5/6 Ghz | 802.11a/b/g/n/ac
+* Wi-Fi 7 | 2024 | 802.11be | 40 Gb/s  | 2.4/5/6 Ghz | 802.11a/b/g/n/ac/ax
+
+## Media Comparison
+
+* Copper | 10 Mb/s - 10 Gb/s | Up to 100 meters | Inexpensive | Vulnerable to the effects of EMI and RFI
+* Fiber | 10 Mb/s - 100 Gb/s | Up to 100 Km | Expensive | Expensive equipment and implementation
+* Wi-Fi | 11 Mb/s - 40 Gb/s | Depends on the transmitter's strength and receiver's sensitivity | Relatively Inexpensive | The signal can be affected by surrounding structures
+
+## Summary
+
+* With wireless networks, information is transmitted from one device to another using radio frequencies, making wireless networks more flexible than wired networks. However, security risks remain.
+* As wireless networks do not have physical media, there are risks of the network being accessed by unauthorized parties.
+* A common component of wireless networks is an access point (AP). They allow end devices with a wireless NIC adapter to connect to a network.
+* There are several different types of wireless technologies. They include Wi-Fi to wirelessly connect to a LAN, Wi-MAX to wirelessly connect to a network over a wide area, and Bluetooth to wirelessly connect devices within 100 meters.
+* Wireless networks have improved over the years with the introduction of different IEEE standards.
+* There are key differences in the speed, cost, and distance of copper, fiber, and Wi-Fi media.
